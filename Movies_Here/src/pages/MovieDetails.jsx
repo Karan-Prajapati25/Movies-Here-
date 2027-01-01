@@ -1,11 +1,18 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { useParams } from 'react-router'
+import { FavouriteContext } from '../context/FavouriteContext';
 
 function MovieDetails() {
 
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const {favourites, addMovie, removeMovie} = useContext(FavouriteContext);
+
+
+    const isFavourite = movie ? favourites.some((m)=>m.id===movie.id): false;
+  
 
   useEffect(() => {
 
@@ -89,6 +96,14 @@ function MovieDetails() {
                   {genre.name}
                 </span>
               ))}
+            </div>
+
+            <div>
+              <button className='mt-7 bg-red-700 text-white p-1 border rounded-lg px-7 font-medium'
+                onClick={() => isFavourite ? removeMovie(movie.id) : addMovie(movie)}
+              > 
+                {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
+              </button>
             </div>
 
           </div>
